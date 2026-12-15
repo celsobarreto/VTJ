@@ -20,3 +20,6 @@ V5: núcleo SVG integrado, sem imagem externa; órbita de 24 segundos e pulsos d
 
 ## Versão 6.0
 Globo com projeção ortográfica em Canvas e rotação axial independente (60 segundos por volta). Para alterar a velocidade, edite `globePeriod` em app.js (milissegundos). Órbitas de palavras preservadas em 24 segundos. Logo original em WebP no cabeçalho e rodapé; núcleo vetorial preservado. Respeita a preferência por movimento reduzido.
+
+## V7 — Equipe e mentores
+Edite mentorProfiles no app.js para inserir nomes, áreas, descrições e caminhos de fotos autorizadas. Os cartões iniciais representam áreas previstas, não pessoas confirmadas. Navegação por setas, teclado e gesto horizontal.
