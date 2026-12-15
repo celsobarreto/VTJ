@@ -1,0 +1,22 @@
+# Vira Teu Jogo
+Site institucional estático, sem dependências. Abra index.html para testar localmente.
+
+1. Crie o Google Forms e copie o link de resposta publicado (não o link de edição).
+2. Abra config.js e cole o link entre as aspas de formulario. Preencha as redes sociais quando disponíveis.
+3. Crie um repositório GitHub e envie os arquivos desta pasta diretamente à raiz.
+4. No Vercel, Add New > Project, importe o repositório, selecione Framework Preset Other, deixe Build Command sem configuração e publique com Deploy. Se necessário, configure Output Directory como `.`.
+5. Teste a candidatura em janela anônima. Publique no Forms o aviso de privacidade, contato do responsável, condições de tratamento e retenção dos dados.
+
+O site não coleta dados diretamente e não possui backend, pagamento ou área de assinante. As frentes são apresentadas como previstas. Não há formulário real até configurar o link. Identidade visual provisória. Não há confirmação de marca registrada.
+
+
+## Versão 3.0
+A faixa marquee foi substituída pelo circuito digital responsivo. Edite os pilares em index.html (vtj-circuit) e os efeitos em style.css (VTJ 3.0). Preserve seu config.js personalizado ao atualizar.
+
+## VTJ 4.0
+Logo original em logo-vtj.webp no centro da animação. Efeito hover, foco e toque (active), com brilho e ampliação. Preserve config.js ao atualizar.
+
+V5: núcleo SVG integrado, sem imagem externa; órbita de 24 segundos e pulsos de 7,5 segundos. Preserve config.js ao atualizar.
+
+## Versão 6.0
+Globo com projeção ortográfica em Canvas e rotação axial independente (60 segundos por volta). Para alterar a velocidade, edite `globePeriod` em app.js (milissegundos). Órbitas de palavras preservadas em 24 segundos. Logo original em WebP no cabeçalho e rodapé; núcleo vetorial preservado. Respeita a preferência por movimento reduzido.
