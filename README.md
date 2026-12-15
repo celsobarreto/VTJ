@@ -23,3 +23,6 @@ Globo com projeção ortográfica em Canvas e rotação axial independente (60 s
 
 ## V7 — Equipe e mentores
 Edite mentorProfiles no app.js para inserir nomes, áreas, descrições e caminhos de fotos autorizadas. Os cartões iniciais representam áreas previstas, não pessoas confirmadas. Navegação por setas, teclado e gesto horizontal.
+
+## V8 — Retrato institucional
+Foto de Celso Barreto da Silva nos cartões de coordenação e empreendedorismo. Preserve seu config.js local se já configurado.
