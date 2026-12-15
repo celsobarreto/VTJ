@@ -54,3 +54,17 @@ header{padding-block:6px}html{scroll-padding-top:125px}
 .mentor-card.has-portrait .mentor-portrait::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 34%,rgba(8,26,50,.35) 52%,#081a32 82%)}
 .mentor-card.has-portrait h3{font-size:21px;line-height:1.15}
 .mentor-card.has-portrait .mentor-role{letter-spacing:1px;line-height:1.3}
+
+/* V9: efeito 3D exclusivo dos cartões do ecossistema. */
+#products .vtj-flip{perspective:1200px;min-width:0;cursor:pointer;display:grid;border-radius:14px;outline-offset:5px}
+#products .vtj-flip-inner{display:grid;grid-template-columns:minmax(0,1fr);transform-style:preserve-3d;transition:transform .65s cubic-bezier(.22,.7,.2,1);border-radius:14px}
+#products .vtj-flip-front,#products .vtj-flip-back{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;min-width:0}
+#products .vtj-flip-front{transform:rotateY(0deg)}
+#products .vtj-flip-back{transform:rotateY(180deg);background:linear-gradient(145deg,#d7f1ff,#86c9f4);border:1px solid #a5dfff;border-radius:14px;padding:18px 22px;color:#082744;display:flex;flex-direction:column;justify-content:center;gap:6px;box-sizing:border-box}
+#products .vtj-flip-back small{font-size:10px;font-weight:800;letter-spacing:1.4px;color:#164c78}
+#products .vtj-flip-back h3{color:#082744;margin:0;font-size:20px}
+#products .vtj-flip-back p{color:#123b5d;margin:0;font-size:14px;line-height:1.4}
+#products .vtj-flip.is-flipped .vtj-flip-inner{transform:rotateY(180deg)}
+@media(hover:hover) and (pointer:fine){#products .vtj-flip:hover .vtj-flip-inner{transform:rotateY(180deg)}}
+#products .vtj-flip:focus-visible{outline:2px solid #65d9ff}
+@media(prefers-reduced-motion:reduce){#products .vtj-flip-inner{transition:none}}

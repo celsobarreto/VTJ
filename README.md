@@ -26,3 +26,6 @@ Edite mentorProfiles no app.js para inserir nomes, áreas, descrições e caminh
 
 ## V8 — Retrato institucional
 Foto de Celso Barreto da Silva nos cartões de coordenação e empreendedorismo. Preserve seu config.js local se já configurado.
+
+## V9 — Cards do ecossistema
+Efeito flip 3D em todos os dez cards. Mouse, toque ou Enter/Espaço. Preserve seu config.js local ao atualizar.
