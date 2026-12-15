@@ -29,3 +29,6 @@ Foto de Celso Barreto da Silva nos cartões de coordenação e empreendedorismo.
 
 ## V9 — Cards do ecossistema
 Efeito flip 3D em todos os dez cards. Mouse, toque ou Enter/Espaço. Preserve seu config.js local ao atualizar.
+
+## V10 — Carrossel automático
+Avanço crescente a cada 3 segundos, com retorno ao primeiro perfil após o último. Clique nos cartões visíveis, setas ou gesto horizontal para selecionar; a rotação retoma após 3 segundos sem interação. Movimento automático desativado com preferência por movimento reduzido ou aba oculta. Preserve config.js local.

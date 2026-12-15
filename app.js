@@ -58,6 +58,21 @@ const mentorStage=document.getElementById('mentor-stage');
 const mentorCarousel=mentorStage.parentElement;
 let mentorIndex=0;
 const mentorCards=mentorProfiles.map(p=>{const card=document.createElement('article');card.className='mentor-card';const portrait=document.createElement('div');portrait.className='mentor-portrait';if(p.foto){card.classList.add('has-portrait');const img=document.createElement('img');img.src=p.foto;img.alt='';img.loading='lazy';portrait.append(img)}else{portrait.textContent=p.simbolo;portrait.setAttribute('aria-hidden','true')}const role=document.createElement('span');role.className='mentor-role';role.textContent=p.area;const h=document.createElement('h3');h.textContent=p.nome;const d=document.createElement('p');d.textContent=p.descricao;card.append(portrait,role,h,d);mentorStage.append(card);return card});
-function renderMentors(){const n=mentorCards.length;mentorCards.forEach((c,i)=>{let offset=(i-mentorIndex+n)%n;if(offset>n/2)offset-=n;c.style.setProperty('--offset',offset);c.style.setProperty('--depth',Math.abs(offset));c.style.setProperty('--alpha',offset===0?1:Math.abs(offset)===1?.75:0);c.style.zIndex=10-Math.abs(offset);c.classList.toggle('active',offset===0);c.setAttribute('aria-hidden',String(offset!==0));c.style.pointerEvents=offset===0?'auto':'none'});document.getElementById('mentor-status').textContent=`${mentorIndex+1} / ${n}`}
+function renderMentors(){const n=mentorCards.length;mentorCards.forEach((c,i)=>{let offset=(i-mentorIndex+n)%n;if(offset>n/2)offset-=n;c.style.setProperty('--offset',offset);c.style.setProperty('--depth',Math.abs(offset));c.style.setProperty('--alpha',offset===0?1:Math.abs(offset)===1?.75:0);c.style.zIndex=10-Math.abs(offset);c.classList.toggle('active',offset===0);c.setAttribute('aria-hidden',String(Math.abs(offset)>1));c.style.pointerEvents=Math.abs(offset)<=1?'auto':'none';c.style.cursor=Math.abs(offset)===1?'pointer':'inherit'});document.getElementById('mentor-status').textContent=`${mentorIndex+1} / ${n}`}
+// V10: avanço crescente e retomada após três segundos de inatividade.
+const mentorInterval=3000;
+let mentorTimer=null, mentorDrag=null, suppressClick=false;
+function stopMentor(){clearTimeout(mentorTimer);mentorTimer=null}
+function scheduleMentor(){stopMentor();if(motion.matches||document.hidden||mentorDrag)return;mentorTimer=setTimeout(()=>{moveMentor(1);scheduleMentor()},mentorInterval)}
 function moveMentor(d){mentorIndex=(mentorIndex+d+mentorCards.length)%mentorCards.length;renderMentors()}
-document.getElementById('mentor-prev').addEventListener('click',()=>moveMentor(-1));document.getElementById('mentor-next').addEventListener('click',()=>moveMentor(1));mentorCarousel.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();moveMentor(e.key==='ArrowLeft'?-1:1)}});let mentorDrag=null;mentorCarousel.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button!==0)return;mentorDrag={x:e.clientX,y:e.clientY,id:e.pointerId};mentorCarousel.setPointerCapture(e.pointerId)});mentorCarousel.addEventListener('pointerup',e=>{if(!mentorDrag||mentorDrag.id!==e.pointerId)return;const dx=e.clientX-mentorDrag.x,dy=e.clientY-mentorDrag.y;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))moveMentor(dx<0?1:-1);mentorDrag=null});mentorCarousel.addEventListener('pointercancel',()=>mentorDrag=null);renderMentors();
+function selectMentor(i){mentorIndex=i;renderMentors();scheduleMentor()}
+mentorCards.forEach((card,i)=>card.addEventListener('click',()=>{if(!suppressClick)selectMentor(i)}));
+document.getElementById('mentor-prev').addEventListener('click',()=>{moveMentor(-1);scheduleMentor()});
+document.getElementById('mentor-next').addEventListener('click',()=>{moveMentor(1);scheduleMentor()});
+mentorCarousel.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();moveMentor(e.key==='ArrowLeft'?-1:1);scheduleMentor()}});
+mentorCarousel.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button!==0)return;stopMentor();suppressClick=false;mentorDrag={x:e.clientX,y:e.clientY,id:e.pointerId};});
+window.addEventListener('pointerup',e=>{if(!mentorDrag||mentorDrag.id!==e.pointerId)return;const dx=e.clientX-mentorDrag.x,dy=e.clientY-mentorDrag.y;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){suppressClick=true;moveMentor(dx<0?1:-1)}mentorDrag=null;scheduleMentor();setTimeout(()=>{suppressClick=false},0)});
+window.addEventListener('pointercancel',e=>{if(mentorDrag&&mentorDrag.id===e.pointerId){mentorDrag=null;scheduleMentor()}});
+document.addEventListener('visibilitychange',scheduleMentor);
+motion.addEventListener('change',scheduleMentor);
+renderMentors();scheduleMentor();
