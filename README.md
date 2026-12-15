@@ -35,3 +35,9 @@ Avanço crescente a cada 3 segundos, com retorno ao primeiro perfil após o últ
 
 ## V11 — Miniportfólio dos mentores
 Edite `mentors.js` para atualizar formação, experiência, expertise, reconhecimento e links HTTPS. Os perfis ainda não confirmados exibem somente a descrição da área. Revise as informações de Celso antes de publicar. O carrossel pausa com o diálogo aberto e retoma três segundos após fechar (exceto quando a preferência de movimento reduzido estiver ativa). Preserve seu config.js local.
+
+## V12 — Headline dinâmico
+Duas frases fixas e terceira com digitação, cursor e cinco variações. Respeita preferência por movimento reduzido. Preserve seu config.js ao atualizar.
+
+## V13
+Cabeçalhos 01–05 com circuito pulsante e rodapé responsivo com formulário de contato. Preserve config.js da instalação atual. Para ativar o envio, siga contato-config.exemplo.txt; sem endpoint, o botão permanece desativado. O aviso de privacidade precisa ser completado antes da ativação.
