@@ -32,3 +32,6 @@ Efeito flip 3D em todos os dez cards. Mouse, toque ou Enter/Espaço. Preserve se
 
 ## V10 — Carrossel automático
 Avanço crescente a cada 3 segundos, com retorno ao primeiro perfil após o último. Clique nos cartões visíveis, setas ou gesto horizontal para selecionar; a rotação retoma após 3 segundos sem interação. Movimento automático desativado com preferência por movimento reduzido ou aba oculta. Preserve config.js local.
+
+## V11 — Miniportfólio dos mentores
+Edite `mentors.js` para atualizar formação, experiência, expertise, reconhecimento e links HTTPS. Os perfis ainda não confirmados exibem somente a descrição da área. Revise as informações de Celso antes de publicar. O carrossel pausa com o diálogo aberto e retoma três segundos após fechar (exceto quando a preferência de movimento reduzido estiver ativa). Preserve seu config.js local.

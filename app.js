@@ -47,32 +47,34 @@ function syncGlobe(){cancelAnimationFrame(globeFrame);drawGlobe(0)}
 motion.addEventListener('change',syncGlobe);syncGlobe();
 
 // Edite os perfis aqui. foto: caminho de uma imagem autorizada; vazio = símbolo.
-const mentorProfiles=[
- {nome:'Celso Barreto da Silva',area:'COORDENAÇÃO DO ECOSSISTEMA',descricao:'Estratégia, planejamento e integração das frentes do VTJ.',simbolo:'VTJ',foto:'celso-mentor.webp'},
- {nome:'Tecnologia e software',area:'MENTORIA PREVISTA',descricao:'Arquitetura, desenvolvimento de software e validação técnica.',simbolo:'</>',foto:''},
- {nome:'Celso Barreto da Silva',area:'MENTORIA EM EMPREENDEDORISMO',descricao:'Modelagem de negócios, validação de ideias e estratégia comercial.',simbolo:'↗',foto:'celso-mentor.webp'},
- {nome:'Gestão e finanças',area:'MENTORIA PREVISTA',descricao:'Precificação, planejamento financeiro e gestão de projetos.',simbolo:'◇',foto:''},
- {nome:'Marketing e conexões',area:'MENTORIA PREVISTA',descricao:'Posicionamento, prospecção, networking e parcerias.',simbolo:'⌘',foto:''}
-];
 const mentorStage=document.getElementById('mentor-stage');
 const mentorCarousel=mentorStage.parentElement;
 let mentorIndex=0;
-const mentorCards=mentorProfiles.map(p=>{const card=document.createElement('article');card.className='mentor-card';const portrait=document.createElement('div');portrait.className='mentor-portrait';if(p.foto){card.classList.add('has-portrait');const img=document.createElement('img');img.src=p.foto;img.alt='';img.loading='lazy';portrait.append(img)}else{portrait.textContent=p.simbolo;portrait.setAttribute('aria-hidden','true')}const role=document.createElement('span');role.className='mentor-role';role.textContent=p.area;const h=document.createElement('h3');h.textContent=p.nome;const d=document.createElement('p');d.textContent=p.descricao;card.append(portrait,role,h,d);mentorStage.append(card);return card});
-function renderMentors(){const n=mentorCards.length;mentorCards.forEach((c,i)=>{let offset=(i-mentorIndex+n)%n;if(offset>n/2)offset-=n;c.style.setProperty('--offset',offset);c.style.setProperty('--depth',Math.abs(offset));c.style.setProperty('--alpha',offset===0?1:Math.abs(offset)===1?.75:0);c.style.zIndex=10-Math.abs(offset);c.classList.toggle('active',offset===0);c.setAttribute('aria-hidden',String(Math.abs(offset)>1));c.style.pointerEvents=Math.abs(offset)<=1?'auto':'none';c.style.cursor=Math.abs(offset)===1?'pointer':'inherit'});document.getElementById('mentor-status').textContent=`${mentorIndex+1} / ${n}`}
+const mentorCards=mentorProfiles.map(p=>{const card=document.createElement('article');card.className='mentor-card';const portrait=document.createElement('div');portrait.className='mentor-portrait';if(p.foto){card.classList.add('has-portrait');const img=document.createElement('img');img.src=p.foto;img.alt='';img.loading='lazy';portrait.append(img)}else{portrait.textContent=p.simbolo;portrait.setAttribute('aria-hidden','true')}const role=document.createElement('span');role.className='mentor-role';role.textContent=p.area;const h=document.createElement('h3');h.textContent=p.nome;const d=document.createElement('p');d.textContent=p.descricao;const b=document.createElement('button');b.type='button';b.className='mentor-profile-btn';b.textContent=p.portfolio?'Conheça o mentor ↗':'Conheça a área ↗';b.addEventListener('click',e=>{e.stopPropagation();if(!suppressClick)openMentor(p,b)});card.append(portrait,role,h,d,b);mentorStage.append(card);return card});
+function renderMentors(){const n=mentorCards.length;mentorCards.forEach((c,i)=>{let offset=(i-mentorIndex+n)%n;if(offset>n/2)offset-=n;c.style.setProperty('--offset',offset);c.style.setProperty('--depth',Math.abs(offset));c.style.setProperty('--alpha',offset===0?1:Math.abs(offset)===1?.75:0);c.style.zIndex=10-Math.abs(offset);c.classList.toggle('active',offset===0);c.setAttribute('aria-hidden',String(Math.abs(offset)>1));c.style.pointerEvents=Math.abs(offset)<=1?'auto':'none';c.style.cursor=Math.abs(offset)===1?'pointer':'inherit';c.querySelector('button').tabIndex=offset===0?0:-1});document.getElementById('mentor-status').textContent=`${mentorIndex+1} / ${n}`}
 // V10: avanço crescente e retomada após três segundos de inatividade.
 const mentorInterval=3000;
 let mentorTimer=null, mentorDrag=null, suppressClick=false;
 function stopMentor(){clearTimeout(mentorTimer);mentorTimer=null}
-function scheduleMentor(){stopMentor();if(motion.matches||document.hidden||mentorDrag)return;mentorTimer=setTimeout(()=>{moveMentor(1);scheduleMentor()},mentorInterval)}
+function scheduleMentor(){stopMentor();if(motion.matches||document.hidden||mentorDrag||mentorDialog.open)return;mentorTimer=setTimeout(()=>{moveMentor(1);scheduleMentor()},mentorInterval)}
 function moveMentor(d){mentorIndex=(mentorIndex+d+mentorCards.length)%mentorCards.length;renderMentors()}
 function selectMentor(i){mentorIndex=i;renderMentors();scheduleMentor()}
 mentorCards.forEach((card,i)=>card.addEventListener('click',()=>{if(!suppressClick)selectMentor(i)}));
 document.getElementById('mentor-prev').addEventListener('click',()=>{moveMentor(-1);scheduleMentor()});
 document.getElementById('mentor-next').addEventListener('click',()=>{moveMentor(1);scheduleMentor()});
 mentorCarousel.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();moveMentor(e.key==='ArrowLeft'?-1:1);scheduleMentor()}});
-mentorCarousel.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button!==0)return;stopMentor();suppressClick=false;mentorDrag={x:e.clientX,y:e.clientY,id:e.pointerId};});
+mentorCarousel.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button!==0||e.target.closest('button'))return;stopMentor();suppressClick=false;mentorDrag={x:e.clientX,y:e.clientY,id:e.pointerId};});
 window.addEventListener('pointerup',e=>{if(!mentorDrag||mentorDrag.id!==e.pointerId)return;const dx=e.clientX-mentorDrag.x,dy=e.clientY-mentorDrag.y;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){suppressClick=true;moveMentor(dx<0?1:-1)}mentorDrag=null;scheduleMentor();setTimeout(()=>{suppressClick=false},0)});
 window.addEventListener('pointercancel',e=>{if(mentorDrag&&mentorDrag.id===e.pointerId){mentorDrag=null;scheduleMentor()}});
 document.addEventListener('visibilitychange',scheduleMentor);
 motion.addEventListener('change',scheduleMentor);
+const mentorDialog=document.getElementById('mentor-profile-dialog');
+let currentProfile=null, profileTrigger=null;
+const profileBody=mentorDialog.querySelector('.profile-content');
+function profileText(tag,text,parent=profileBody){const el=document.createElement(tag);el.textContent=text;parent.append(el);return el}
+function profileList(title,items){if(!items?.length)return;profileText('h3',title);const ul=document.createElement('ul');items.forEach(item=>profileText('li',item,ul));profileBody.append(ul)}
+function showProfileTab(tab){const p=currentProfile,q=p.portfolio;profileBody.replaceChildren();mentorDialog.querySelectorAll('[data-profile-tab]').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.profileTab===tab))});if(!q){profileText('h3','Frente de mentoria prevista');profileText('p',p.descricao);profileText('p','O perfil profissional será publicado após confirmação do mentor.');return}if(tab==='sobre'){profileText('h3','Sobre o mentor');profileText('p',q.bio);profileList('Formação acadêmica',q.formacao)}else if(tab==='expertise'){profileList('Áreas de expertise',q.expertise);profileText('h3','Como posso contribuir');profileText('p',p.descricao)}else{profileList('Experiência profissional',q.experiencia);profileList('Reconhecimento',q.reconhecimento);const links=Object.entries(q.links||{}).filter(([k,v])=>valid(v));if(links.length){profileText('h3','Perfis profissionais');const row=document.createElement('div');row.className='profile-links';for(const [label,url] of links){const a=profileText('a',label+' ↗',row);a.href=url;a.target='_blank';a.rel='noopener noreferrer'}profileBody.append(row)}if(valid(q.video)){const a=profileText('a','Vídeo de apresentação ↗');a.href=q.video;a.target='_blank';a.rel='noopener noreferrer'}}}
+function openMentor(p,b){stopMentor();currentProfile=p;profileTrigger=b;mentorDialog.querySelector('#profile-name').textContent=p.nome;mentorDialog.querySelector('#profile-role').textContent=p.area;const img=mentorDialog.querySelector('.profile-photo');img.hidden=!p.foto;if(p.foto)img.src=p.foto;else img.removeAttribute('src');mentorDialog.querySelector('.profile-tabs').hidden=!p.portfolio;showProfileTab('sobre');mentorDialog.showModal();mentorDialog.querySelector('.profile-close').focus()}
+mentorDialog.querySelectorAll('[data-profile-tab]').forEach(b=>b.addEventListener('click',()=>showProfileTab(b.dataset.profileTab)));
+mentorDialog.querySelector('.profile-close').addEventListener('click',()=>mentorDialog.close());mentorDialog.addEventListener('click',e=>{if(e.target===mentorDialog)mentorDialog.close()});mentorDialog.addEventListener('close',()=>{profileTrigger?.focus();scheduleMentor()});
 renderMentors();scheduleMentor();
