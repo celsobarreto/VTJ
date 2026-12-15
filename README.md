@@ -41,3 +41,6 @@ Duas frases fixas e terceira com digitação, cursor e cinco variações. Respei
 
 ## V13
 Cabeçalhos 01–05 com circuito pulsante e rodapé responsivo com formulário de contato. Preserve config.js da instalação atual. Para ativar o envio, siga contato-config.exemplo.txt; sem endpoint, o botão permanece desativado. O aviso de privacidade precisa ser completado antes da ativação.
+
+## V14
+Integração Gmail: siga ATIVAR-CONTATO.md. Substitui as instruções Formspree anteriores.
