@@ -1,3 +1,0 @@
-Para ativar o contato, configure um endpoint HTTPS de formulário (por exemplo, Formspree) que aceite POST multipart e CORS. No config.js existente, acrescente ao final:
-window.VTJ_CONFIG.contatoEndpoint = 'https://formspree.io/f/SEU_ID';
-Não use o endereço ilustrativo sem criar o formulário. Configure o destinatário, proteção antispam e valide o aviso de privacidade antes de ativar. Preserve o endereço Google Forms de candidatura e as redes sociais. Teste um envio real.

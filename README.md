@@ -39,8 +39,6 @@ Edite `mentors.js` para atualizar formação, experiência, expertise, reconheci
 ## V12 — Headline dinâmico
 Duas frases fixas e terceira com digitação, cursor e cinco variações. Respeita preferência por movimento reduzido. Preserve seu config.js ao atualizar.
 
-## V13
-Cabeçalhos 01–05 com circuito pulsante e rodapé responsivo com formulário de contato. Preserve config.js da instalação atual. Para ativar o envio, siga contato-config.exemplo.txt; sem endpoint, o botão permanece desativado. O aviso de privacidade precisa ser completado antes da ativação.
 
-## V14
-Integração Gmail: siga ATIVAR-CONTATO.md. Substitui as instruções Formspree anteriores.
+## V16 — Rodapé institucional
+Removidos menu Contato, e-mail, botão de contato, aviso de contato e links sociais do rodapé. Preservado o formulário de candidatura independente e o config.js existente. Remova arquivos antigos api/contact.js, Google-Apps-Script.gs e ATIVAR-CONTATO.md se presentes.
