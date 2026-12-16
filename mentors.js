@@ -11,3 +11,5 @@ const celsoPortfolio={bio:'Professor e pesquisador com atuação em educação p
 mentorProfiles.forEach(p=>{if(p.foto==='celso-mentor.webp')p.portfolio=celsoPortfolio});
 
 Object.assign(celsoPortfolio,{bio:'Fundador do VTJ, professor e pesquisador com trajetória em coordenação técnica, educação tecnológica e desenvolvimento de talentos. Integra conhecimento, tecnologia e oportunidades empreendedoras.',metrics:[['Desde 2012','Trajetória profissional'],['Angola','Experiência internacional'],['2026','Premiação científica'],['Doutorando','Difusão do Conhecimento']],formacao:[...celsoPortfolio.formacao,'Administração com habilitação em Análise de Sistemas'],certificacoes:['Scrum Fundamentals','Six Sigma Yellow Belt','Microsoft Excel Specialist'],mentoria:['Identificação de oportunidades','Estruturação de soluções tecnológicas','Planejamento empreendedor','Desenvolvimento de competências'],expertise:['Empreendedorismo tecnológico','Engenharia de software','Inteligência artificial e análise de dados','Gestão de projetos','Pesquisa aplicada','Formação de talentos']});
+
+for(let i=mentorProfiles.length-1;i>=0;i--)if(!mentorProfiles[i].foto)mentorProfiles.splice(i,1);

@@ -1,0 +1,2 @@
+// Eventos locais, sem envio a terceiros. Integração analítica somente após configuração e consentimento aplicável.
+(()=>{document.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.href.startsWith('https://forms.gle/'))document.dispatchEvent(new CustomEvent('vtj:conversion',{detail:{event:'application_click',section:a.closest('section')?.id||'navigation'}}));});})();
