@@ -1,8 +1,8 @@
-# VTJ 22 — Growth & Conversion
-Base: VTJ-V21.zip. Extraia em uma pasta de teste ou sobre D:\VTJ após backup. Abra index.html com Live Server.
+# VTJ 24 — Founder Experience
+Base: VTJ-V23.zip. Extraia em uma pasta de teste ou sobre D:\VTJ após backup. Abra index.html com Live Server.
 
-Candidatura: Google Forms já configurado. Planos removidos da página; mentores não confirmados ocultados; radar e passaporte preservados; plano de 30 dias por estágio; Founders, Business Lab e Experience. Projetos demonstrativos, não ofertas confirmadas.
-
-SEO: canonical e Open Graph. Evento local vtj:conversion disponível para integração futura. GA4, Clarity, Search Console e vídeo do fundador não ativados: exigem IDs, autorização, conteúdo e configuração de privacidade. Não há rastreamento externo novo.
-
-Teste de sintaxe JS e referências HTML realizado; teste visual e envio do formulário devem ser feitos antes de publicar.
+- Entrepreneur ID, quiz, radar de competências, passaporte e modal removidos. Remova também o arquivo antigo entrepreneur-id.js do seu repositório local, se existir.
+- Nova seção Founder Experience com quatro etapas interativas, gradiente animado, linha de energia e candidatura pelo Google Forms. Menu e links relacionados atualizados.
+- Preservados: globo, animações do hero, mentores, Business Lab, VTJ Founders, desafio, radar de oportunidades e calculadora OrcaSoft. O radar de oportunidades é uma seção distinta do radar de competências removido.
+- Sem novos servidores, dependências, formulários de contato ou rastreamento externo. GA4, Clarity e Search Console não configurados.
+- Projetos demonstrativos, não ofertas confirmadas. Formulário de candidatura já configurado.
